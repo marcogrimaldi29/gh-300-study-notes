@@ -12,8 +12,9 @@
     hash: 'M6.368 1.01a.75.75 0 0 1 .623.859L6.57 4.5h3.98l.46-2.868a.75.75 0 0 1 1.48.237L12.07 4.5h2.18a.75.75 0 0 1 0 1.5h-2.42l-.64 4h2.56a.75.75 0 0 1 0 1.5h-2.8l-.46 2.869a.75.75 0 0 1-1.48-.237l.42-2.632H5.45l-.46 2.869a.75.75 0 0 1-1.48-.237l.42-2.632H1.75a.75.75 0 0 1 0-1.5h2.42l.64-4H2.25a.75.75 0 0 1 0-1.5h2.8l.46-2.868a.75.75 0 0 1 .858-.622ZM9.67 10l.64-4H6.33l-.64 4Z',
   };
 
-  // Stripped before indexing: navigation chrome and the disclaimer repeated on every page.
-  const NOISE = '.breadcrumb, .page-toc, .disclaimer, .page-nav, script, style, noscript, svg';
+  // Stripped before indexing: navigation chrome, the disclaimer repeated on every page,
+  // and screen-reader-only text such as empty table header labels.
+  const NOISE = '.breadcrumb, .page-toc, .disclaimer, .page-nav, .visually-hidden, script, style, noscript, svg';
   const BLOCKS = 'p, li, td, th, tr, div, pre, blockquote, h1, h2, h3, h4, h5, h6, dt, dd, summary';
   const MAX_RESULTS = 30;
 
@@ -208,7 +209,9 @@
           </button>
         </div>
         <p class="sm-status" role="status" aria-live="polite"></p>
-        <ul class="sm-results" id="sm-results" role="listbox" aria-label="Search results"></ul>
+        <!-- tabindex="-1": the arrow keys move through results from the input, and
+             without it Chrome would make the scrolling list a Tab stop. -->
+        <ul class="sm-results" id="sm-results" role="listbox" aria-label="Search results" tabindex="-1"></ul>
         <div class="sm-foot" aria-hidden="true">
           <span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
           <span><kbd>↵</kbd> to open</span>
@@ -254,11 +257,12 @@
       active = (next + items.length) % items.length;
       items.forEach((li, i) => {
         const on = i === active;
+        const option = li.firstElementChild;
         li.classList.toggle('active', on);
-        li.setAttribute('aria-selected', String(on));
+        option.setAttribute('aria-selected', String(on));
         if (on) {
           li.scrollIntoView({ block: 'nearest' });
-          input.setAttribute('aria-activedescendant', li.id);
+          input.setAttribute('aria-activedescendant', option.id);
         }
       });
     }
@@ -295,14 +299,19 @@
       if (!hits.length) return;
 
       hits.forEach((rec, i) => {
+        // The link itself is the option, so no interactive element sits inside
+        // another (WCAG 4.1.2). Results are reached with the arrow keys from the
+        // input, so they stay out of the Tab order.
         const li = document.createElement('li');
         li.className = 'sm-hit';
-        li.id = `sm-hit-${i}`;
-        li.setAttribute('role', 'option');
-        li.setAttribute('aria-selected', 'false');
+        li.setAttribute('role', 'presentation');
 
         const a = document.createElement('a');
         a.href = rec.url;
+        a.id = `sm-hit-${i}`;
+        a.setAttribute('role', 'option');
+        a.setAttribute('aria-selected', 'false');
+        a.tabIndex = -1;
 
         const body = document.createElement('span');
         body.className = 'sm-body';
