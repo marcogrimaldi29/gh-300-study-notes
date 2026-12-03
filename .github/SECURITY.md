@@ -41,10 +41,8 @@ If you can't use GitHub, send me a private message on [LinkedIn](https://www.lin
 - **A vulnerability in Umami or in one of the GitHub Actions itself.** Report it to that project. If this repo uses an affected version, let me know as well.
 - **HTTP response headers set by GitHub Pages.** The repo can't change them.
 - **Automated scanner output** with no demonstrated impact on this site.
-- **An insecure pattern in the notes**, such as a content exclusion example that leaves a secrets file readable by Copilot. That's a content issue, so it's welcome as a public issue. See the [contributing guide](CONTRIBUTING.md).
+- **An insecure pattern in the notes**, such as a content exclusion example that leaves a secrets file readable by Copilot. That's a content issue, so it's welcome as a public issue. See the [contributing guide](https://github.com/marcogrimaldi29/gh-300-study-notes/blob/main/.github/CONTRIBUTING.md).
 
 ## ⏱️ What to Expect
 
 I maintain this repo on my own, so responses are best effort. I'll confirm I've received your report, keep you posted in the private report while I look into it, and let you know when it's fixed. If you'd like credit, say so and I'll credit you in the security advisory or the fix.
-
-Dependabot is turned on for this repo, so known vulnerabilities in the GitHub Actions that the deploy workflow uses are usually picked up without a report.
