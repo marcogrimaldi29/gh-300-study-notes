@@ -53,6 +53,7 @@ Every report fits one of the six types in the issue template:
 - **The text as the notes have it**, quoted, so I can find it even after the page has changed
 - **An official source** for any content change. The GitHub Docs and the study guide are best, and the GitHub Changelog works for recent changes. A report without a source may take longer, because every change is checked against the documentation before it goes in
 - **For bugs and device issues:** the steps to reproduce it, what you expected and what happened instead, the device, operating system and browser, and a screenshot if it shows the problem
+- **For an accessibility barrier:** any assistive technology you use, too. The [accessibility statement](https://github.com/marcogrimaldi29/gh-300-study-notes/blob/main/.github/ACCESSIBILITY.md) lists what helps most
 - **Your proposed wording**, if you have it. With pull requests turned off, it's the closest thing to suggesting an edit
 
 ## 🚫 Out of Scope
@@ -65,7 +66,7 @@ To keep the notes accurate and the issue tracker useful, please don't open issue
 - **Anything private.** Issues are public, so leave out personal access tokens, keys from MCP server configurations, private repository code and customer details, including in screenshots.
 - **Unofficial sources.** Practice-question sites, exam dumps and AI chat answers, Copilot Chat's included, aren't accepted as the source for a content change.
 - **Promotion.** Links to courses, products or services, affiliate links and paid placements won't be added.
-- **Security vulnerabilities.** Please [report these privately](https://github.com/marcogrimaldi29/gh-300-study-notes/security/advisories/new), as the [security policy](SECURITY.md) describes, not in a public issue.
+- **Security vulnerabilities.** Please [report these privately](https://github.com/marcogrimaldi29/gh-300-study-notes/security/advisories/new), as the [security policy](https://github.com/marcogrimaldi29/gh-300-study-notes/blob/main/.github/SECURITY.md) describes, not in a public issue.
 
 ## 🔄 What Happens Next
 
@@ -77,11 +78,11 @@ To keep the notes accurate and the issue tracker useful, please don't open issue
 
 ## 🤝 Code of Conduct
 
-By opening, commenting on or reacting to issues here, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Comments that are abusive, spam or share live exam content may be hidden, edited or locked.
+By opening, commenting on or reacting to issues here, you agree to follow the [Code of Conduct](https://github.com/marcogrimaldi29/gh-300-study-notes/blob/main/.github/CODE_OF_CONDUCT.md). Comments that are abusive, spam or share live exam content may be hidden, edited or locked.
 
 ## 🔒 Security
 
-Found a security problem with the site or this repo? Please don't report it in a public issue. Use [Report a vulnerability](https://github.com/marcogrimaldi29/gh-300-study-notes/security/advisories/new) instead, so only you and I can see it. The [security policy](SECURITY.md) has the details.
+Found a security problem with the site or this repo? Please don't report it in a public issue. Use [Report a vulnerability](https://github.com/marcogrimaldi29/gh-300-study-notes/security/advisories/new) instead, so only you and I can see it. The [security policy](https://github.com/marcogrimaldi29/gh-300-study-notes/blob/main/.github/SECURITY.md) has the details.
 
 ---
 

@@ -7,7 +7,9 @@
   --border-muted: #21262d;
   --text-primary: #e6edf3;
   --text-secondary: #8b949e;
-  --text-muted: #6e7681;
+  /* Primer's newer muted grey: at least 4.5:1 on every surface the site uses,
+     #21262d included (#6e7681 fell to 3.3:1 there). */
+  --text-muted: #848d97;
   --accent-blue: #58a6ff;
   --accent-green: #3fb950;
   --accent-purple: #bc8cff;
@@ -349,6 +351,57 @@ p strong { color: var(--text-primary); }
 a { color: var(--link-color); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+/* Links inside running text are underlined, so they don't rely on colour alone
+   to stand out from the words around them (WCAG 1.4.1). Navigation, cards,
+   resource lists and buttons keep their own styling. */
+.main-content :is(p, td, dd, .disclaimer) a,
+.main-content li:not(.page-toc li, .resource-list > li) a,
+.callout a,
+.issue-note a,
+.footer-bottom a {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: .18em;
+}
+
+.main-content :is(p, td, dd, .disclaimer) a:hover,
+.main-content li:not(.page-toc li, .resource-list > li) a:hover,
+.callout a:hover,
+.issue-note a:hover,
+.footer-bottom a:hover { text-decoration-thickness: 2px; }
+
+/* Skip link for keyboard and screen-reader users, hidden until it takes focus. */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: -9999px;
+  z-index: 200;
+  padding: 10px 16px;
+  border: 2px solid var(--accent-emphasis);
+  border-radius: 0 0 var(--radius) 0;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.skip-link:focus { left: 0; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Tables and code blocks that scroll sideways take keyboard focus (main.js). */
+[data-scroll-region]:focus-visible {
+  outline: 2px solid var(--accent-emphasis);
+  outline-offset: 2px;
+}
+
 ul, ol { margin: 0 0 16px 24px; color: var(--text-secondary); }
 li { margin-bottom: 6px; }
 li::marker { color: var(--text-muted); }
@@ -495,6 +548,9 @@ pre {
 
 pre code { background: none; padding: 0; }
 
+/* Long inline paths wrap instead of pushing the page sideways at 320px (WCAG 1.4.10). */
+:not(pre) > code { overflow-wrap: anywhere; }
+
 /* ── Table of Contents (in-page) ── */
 .page-toc {
   background: var(--bg-secondary);
@@ -504,8 +560,13 @@ pre code { background: none; padding: 0; }
   margin: 24px 0;
 }
 
-.page-toc h4 {
+/* An h2 for the outline, so headings don't skip from the h1 to an h4, drawn as
+   the small caps label it always was. */
+.page-toc .toc-title {
   margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  font-weight: 600;
   font-size: 14px;
   color: var(--text-muted);
   text-transform: uppercase;
@@ -762,7 +823,12 @@ pre code { background: none; padding: 0; }
 .footer-col { flex: 1 1 200px; min-width: 0; }
 .footer-col-author { flex: 2.2 1 320px; }
 
-.footer-col h5 {
+/* h2s, so the footer doesn't skip heading levels, drawn as small labels. */
+.footer-col .footer-heading {
+  margin-top: 0;
+  padding-bottom: 0;
+  border: 0;
+  line-height: 1.6;
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
@@ -934,12 +1000,20 @@ tr:hover td { background: rgba(88,166,255,.03); }
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
+  /* While closed, the drawer is hidden as well as moved off-screen, so its links
+     can't take focus where nobody can see them. On closing, visibility flips only
+     after the slide out has finished. */
   .sidebar {
     transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform .3s ease, visibility 0s linear .3s;
   }
 
+  /* Opening shows it at once (no visibility transition), so focus can move in. */
   .sidebar.open {
     transform: translateX(0);
+    visibility: visible;
+    transition: transform .3s ease;
   }
 
   .main-content {
@@ -956,9 +1030,7 @@ tr:hover td { background: rgba(88,166,255,.03); }
 
   .footer-bottom { flex-direction: column; }
 
-  .menu-toggle { display: inline-flex; order: 2; }
-
-  .header-nav { order: 1; }
+  .menu-toggle { display: inline-flex; }
 
   .search-trigger { width: 32px; padding: 0; justify-content: center; background: var(--bg-secondary); }
 
@@ -1086,6 +1158,15 @@ tr:hover td { background: rgba(88,166,255,.03); }
   font-size: 18px;
 }
 
+/* Sub-headings that follow an h2 directly are h3s, so levels aren't skipped,
+   but they keep the h4 look they had before. */
+h3.sub-h,
+.skill-section h3.sub-h {
+  margin: 20px 0 8px;
+  font-size: 16px;
+  color: inherit;
+}
+
 /* ── Floating buttons: Home and Back to top ──
    Modelled on GitHub Docs' own "Scroll to top" control: a 40px circular Primer
    button carrying an Octicon, with a Primer tooltip. */
@@ -1161,16 +1242,21 @@ tr:hover td { background: rgba(88,166,255,.03); }
   transition: opacity .1s ease-in;
 }
 
+/* The transparent right border bridges the 10px gap to the button, so the
+   pointer can move onto a tooltip without it disappearing (WCAG 1.4.13). */
 .tooltipped-w::after {
   content: attr(aria-label);
   right: 100%;
-  margin-right: 10px;
+  border-right: 10px solid transparent;
+  background-clip: padding-box;
   padding: 4px 8px;
   font: 400 12px/18px var(--font-sans);
   color: #fff;
   white-space: nowrap;
   background: #3d444d;
-  border-radius: var(--radius);
+  /* +10px horizontally on the right, so the visible corners stay 6px round
+     inside the transparent border. */
+  border-radius: var(--radius) calc(var(--radius) + 10px) calc(var(--radius) + 10px) var(--radius) / var(--radius);
 }
 
 .tooltipped-w::before {
@@ -1183,11 +1269,15 @@ tr:hover td { background: rgba(88,166,255,.03); }
 
 @media (hover: hover) {
   .tooltipped-w:hover::before,
-  .tooltipped-w:hover::after { opacity: 1; }
+  .tooltipped-w:hover::after { opacity: 1; pointer-events: auto; }
 }
 
 .tooltipped-w:focus-visible::before,
 .tooltipped-w:focus-visible::after { opacity: 1; }
+
+/* Esc hides a showing tooltip until the pointer leaves or focus moves (main.js). */
+.tooltipped-w.tooltip-dismissed:is(:hover, :focus-visible)::before,
+.tooltipped-w.tooltip-dismissed:is(:hover, :focus-visible)::after { opacity: 0; pointer-events: none; }
 
 @media (max-width: 480px) {
   .back-to-top, .home-fab { right: 16px; }
@@ -1234,6 +1324,9 @@ tr:hover td { background: rgba(88,166,255,.03); }
   padding: 10px 10px 10px 16px;
   border-bottom: 1px solid var(--border-default);
 }
+
+/* The input itself has no outline, so the whole field shows keyboard focus. */
+.sm-field:focus-within { box-shadow: inset 0 0 0 2px var(--accent-emphasis); }
 
 .sm-field > svg { width: 16px; height: 16px; flex-shrink: 0; fill: var(--text-muted); }
 
@@ -1325,6 +1418,8 @@ tr:hover td { background: rgba(88,166,255,.03); }
 
 .sm-crumb { display: block; font-size: 12px; color: var(--text-muted); }
 
+.sm-hit.active .sm-crumb { color: var(--text-secondary); }
+
 .sm-title { display: block; font-size: 14px; font-weight: 600; line-height: 1.4; }
 
 .sm-snippet {
@@ -1343,7 +1438,8 @@ tr:hover td { background: rgba(88,166,255,.03); }
   padding: 0 1px;
   border-radius: 2px;
   background: rgba(210,153,34,.4);
-  color: inherit;
+  /* Full-strength text: the grey snippet colour fell to 2.3:1 on the highlight. */
+  color: var(--text-primary);
 }
 
 .sm-foot {
@@ -1379,6 +1475,10 @@ tr:hover td { background: rgba(88,166,255,.03); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+
+  /* The drifting clouds and the falling code stand still. */
+  .bg-animation .cloud,
+  .code-rain > div { animation: none !important; }
 
   .back-to-top, .home-fab { transform: none !important; transition: opacity .15s linear; }
 

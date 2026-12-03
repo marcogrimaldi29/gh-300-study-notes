@@ -10,29 +10,30 @@
   <link rel="apple-touch-icon" href="../assets/images/teal-sunset-no-bg.png">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="bg-animation"><div class="cloud"></div><div class="cloud"></div><div class="cloud"></div></div>
-  <div class="code-rain"></div>
+  <div class="bg-animation" aria-hidden="true"><div class="cloud"></div><div class="cloud"></div><div class="cloud"></div></div>
+  <div class="code-rain" aria-hidden="true"></div>
 
   <header class="site-header">
     <a href="../" class="header-logo">
       <img src="../assets/images/teal-sunset-no-bg.png" alt="GH-300 Study Notes logo">
       <span class="logo-text">GH-300 <span class="muted">Study Notes</span></span>
     </a>
-    <button type="button" class="menu-toggle" aria-label="Toggle menu"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1 2.75A.75.75 0 0 1 1.75 2h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 2.75Zm0 5A.75.75 0 0 1 1.75 7h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 7.75ZM1.75 12h12.5a.75.75 0 0 1 0 1.5H1.75a.75.75 0 0 1 0-1.5Z"/></svg></button>
-    <nav class="header-nav">
-      <button type="button" class="search-trigger" aria-label="Search the study notes" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg><span class="search-trigger-text">Type <kbd>/</kbd> to search</span></button>
+    <nav class="header-nav" aria-label="Site">
+      <button type="button" class="search-trigger" aria-label="Type / to search the study notes" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg><span class="search-trigger-text">Type <kbd>/</kbd> to search</span></button>
       <a class="star-btn" href="https://github.com/marcogrimaldi29/gh-300-study-notes" target="_blank" rel="noopener" title="Star this repo on GitHub">
         <span class="star-emoji">&#11088;</span>
         <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
         <span class="star-label">Star</span>
       </a>
     </nav>
+    <button type="button" class="menu-toggle" aria-label="Menu" aria-controls="site-nav" aria-expanded="false"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1 2.75A.75.75 0 0 1 1.75 2h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 2.75Zm0 5A.75.75 0 0 1 1.75 7h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 7.75ZM1.75 12h12.5a.75.75 0 0 1 0 1.5H1.75a.75.75 0 0 1 0-1.5Z"/></svg></button>
   </header>
 
   <div class="sidebar-overlay"></div>
 
-  <aside class="sidebar">
+  <nav class="sidebar" id="site-nav" aria-label="Study notes">
     <div class="sidebar-section">
       <div class="sidebar-heading">Overview</div>
       <a href="../" class="sidebar-link"><svg class="sidebar-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Z"/></svg>Home</a>
@@ -49,9 +50,9 @@
       <a href="../developer-productivity/" class="sidebar-link"><svg class="sidebar-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.25a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/></svg>Developer Productivity<span class="badge">10-15%</span></a>
       <a href="../privacy-safeguards/" class="sidebar-link"><svg class="sidebar-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M7.467.133a1.748 1.748 0 0 1 1.066 0l5.25 1.68A1.75 1.75 0 0 1 15 3.48V7c0 1.566-.32 3.182-1.303 4.682-.983 1.498-2.585 2.813-5.032 3.855a1.697 1.697 0 0 1-1.33 0c-2.447-1.042-4.049-2.357-5.032-3.855C1.32 10.182 1 8.566 1 7V3.48a1.75 1.75 0 0 1 1.217-1.667Zm.61 1.429a.25.25 0 0 0-.153 0l-5.25 1.68a.25.25 0 0 0-.174.238V7c0 1.358.275 2.666 1.057 3.86.784 1.194 2.121 2.34 4.366 3.297a.196.196 0 0 0 .154 0c2.245-.956 3.582-2.104 4.366-3.298C13.225 9.666 13.5 8.36 13.5 7V3.48a.251.251 0 0 0-.174-.237l-5.25-1.68ZM8.75 4.75v3a.75.75 0 0 1-1.5 0v-3a.75.75 0 0 1 1.5 0ZM9 10.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>Privacy &amp; Safeguards<span class="badge">10-15%</span></a>
     </div>
-  </aside>
+  </nav>
 
-  <main class="main-content">
+  <main class="main-content" id="main">
     <div class="breadcrumb">
       <a href="../">Home</a>
       <span class="sep">/</span>
@@ -65,8 +66,8 @@
       <strong>Disclaimer:</strong> These are personal study notes. Always verify against the <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300" target="_blank" rel="noopener">official study guide</a>.
     </div>
 
-    <nav class="page-toc">
-      <h4>On This Page</h4>
+    <nav class="page-toc" aria-label="On this page">
+      <h2 class="toc-title">On This Page</h2>
       <ul>
         <li><a href="#craft-prompts">Craft Effective Prompts</a>
           <ul>
@@ -287,7 +288,7 @@ def reverse_string(s):
       </li>
     </ul>
 
-    <div class="page-nav">
+    <nav class="page-nav" aria-label="Previous and next page">
       <a href="../data-architecture/">
         <span class="nav-label">&larr; Previous</span>
         <span class="nav-title">Data &amp; Architecture</span>
@@ -296,7 +297,7 @@ def reverse_string(s):
         <span class="nav-label">Next &rarr;</span>
         <span class="nav-title">Developer Productivity</span>
       </a>
-    </div>
+    </nav>
   </main>
 
   <footer class="site-footer">
@@ -325,7 +326,7 @@ def reverse_string(s):
         <div class="issue-note">&#128030; <strong>Spotted a mistake?</strong> GitHub Copilot evolves fast, so if something here is wrong or out of date, please <a href="https://github.com/marcogrimaldi29/gh-300-study-notes/issues/new?template=ISSUE_TEMPLATE.md" target="_blank" rel="noopener">report an issue on GitHub</a>.</div>
       </div>
       <div class="footer-col">
-        <h5>Skills Measured</h5>
+        <h2 class="footer-heading">Skills Measured</h2>
         <a href="../responsible-ai/">Responsible AI</a>
         <a href="../copilot-features/">Copilot in IDE &amp; CLI</a>
         <a href="../copilot-capabilities/">Capabilities &amp; Policies</a>
@@ -335,7 +336,7 @@ def reverse_string(s):
         <a href="../privacy-safeguards/">Privacy &amp; Safeguards</a>
       </div>
       <div class="footer-col">
-        <h5>Official Resources</h5>
+        <h2 class="footer-heading">Official Resources</h2>
         <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300" target="_blank" rel="noopener">GH-300 Study Guide</a>
         <a href="https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/" target="_blank" rel="noopener">Certification Page</a>
         <a href="https://learn.microsoft.com/en-us/training/courses/gh-300t00" target="_blank" rel="noopener">Course GH-300T00-A</a>
@@ -348,8 +349,10 @@ def reverse_string(s):
     </div>
   </footer>
 
-  <a href="../" class="home-fab tooltipped-w" aria-label="Home" tabindex="-1"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z"/></svg></a>
-  <button type="button" class="back-to-top tooltipped-w" aria-label="Back to top" tabindex="-1"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.22 10.53a.749.749 0 0 1 0-1.06l4.25-4.25a.749.749 0 0 1 1.06 0l4.25 4.25a.749.749 0 1 1-1.06 1.06L8 6.811 4.28 10.53a.749.749 0 0 1-1.06 0Z"/></svg></button>
+  <nav class="page-shortcuts" aria-label="Page shortcuts">
+    <a href="../" class="home-fab tooltipped-w" aria-label="Home" tabindex="-1"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z"/></svg></a>
+    <button type="button" class="back-to-top tooltipped-w" aria-label="Back to top" tabindex="-1"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.22 10.53a.749.749 0 0 1 0-1.06l4.25-4.25a.749.749 0 0 1 1.06 0l4.25 4.25a.749.749 0 1 1-1.06 1.06L8 6.811 4.28 10.53a.749.749 0 0 1-1.06 0Z"/></svg></button>
+  </nav>
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/search.js"></script>
 </body>

@@ -9,6 +9,7 @@
 > - 🌐 **Published site:** [📘 GH-300 Study Notes](https://marcogrimaldi29.com/gh-300-study-notes/)
 > - ✍️ **Author:** [Marco Grimaldi](https://www.linkedin.com/in/marco-grimaldi29/)
 > - 🔗 **Related repos:** [📘 DP-700 Study Notes](https://marcogrimaldi29.com/dp-700-study-notes/)
+> - ♿ **Accessibility:** [Accessibility statement](.github/ACCESSIBILITY.md)
 
 ---
 
